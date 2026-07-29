@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Book time with Troy — Endless Winning</title>
+<meta name="description" content="Schedule a 30-minute conversation with Troy Bravenboer." />
+<meta name="robots" content="index,follow" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📅</text></svg>" />
+<style>
+  :root {
+    --bg: #0b0d0c;
+    --surface: rgba(255,255,255,.035);
+    --edge: rgba(255,255,255,.10);
+    --text: #f2f5f3;
+    --muted: #9aa5a0;
+    --accent: #00e5a8;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f7f9f8;
+      --surface: rgba(0,0,0,.02);
+      --edge: rgba(0,0,0,.10);
+      --text: #101412;
+      --muted: #5d6b66;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { margin-bottom: 28px; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 13px; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 18px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  h1 { font-size: clamp(26px, 4.5vw, 40px); line-height: 1.15; margin: 0 0 10px; letter-spacing: -.02em; }
+  .sub { color: var(--muted); font-size: 16px; margin: 0; max-width: 54ch; }
+  .card {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--edge);
+    border-radius: 16px;
+    padding: 8px;
+    overflow: hidden;
+  }
+  #cal-embed { width: 100%; min-height: 640px; overflow: auto; }
+  footer { margin-top: 26px; color: var(--muted); font-size: 13px; }
+  footer a { color: var(--muted); }
+  .noscript {
+    padding: 20px; border: 1px solid var(--edge); border-radius: 12px;
+    background: var(--surface);
+  }
+  .noscript a { color: var(--accent); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="dot"></span> Endless Winning</div>
+      <h1>Book time with Troy</h1>
+      <p class="sub">Pick any open slot below. You'll get a calendar invite and a video link right away.</p>
+    </header>
+
+    <div class="card">
+      <div id="cal-embed"></div>
+      <noscript>
+        <div class="noscript">
+          Scheduling needs JavaScript enabled.
+          Book directly at <a href="https://cal.com/troybrave/30min">cal.com/troybrave/30min</a>.
+        </div>
+      </noscript>
+    </div>
+
+    <footer>
+      Trouble booking? Email <a href="mailto:troy@endlesswinning.com">troy@endlesswinning.com</a>.
+    </footer>
+  </div>
+
+<script>
+(function (C, A, L) {
+  let p = function (a, ar) { a.q.push(ar); };
+  let d = C.document;
+  C.Cal = C.Cal || function () {
+    let cal = C.Cal; let ar = arguments;
+    if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; }
+    if (ar[0] === L) {
+      const api = function () { p(api, arguments); };
+      const namespace = ar[1];
+      api.q = api.q || [];
+      if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); }
+      else p(cal, ar);
+      return;
+    }
+    p(cal, ar);
+  };
+})(window, "https://app.cal.com/embed/embed.js", "init");
+
+Cal("init", { origin: "https://cal.com" });
+
+Cal("inline", {
+  elementOrId: "cal-embed",
+  calLink: "troybrave/30min",
+  layout: "month_view"
+});
+
+Cal("ui", {
+  hideEventTypeDetails: false,
+  layout: "month_view"
+});
+</script>
+</body>
+</html>
